@@ -1,6 +1,6 @@
 class Solution {
 public:
-    bool solve(int i, int s, vector<int>& nums)
+    bool solve(int i, int s, vector<int>& nums) // not efficient
     {
         if(s==0) return true;
         if(i==nums.size()) return false;
