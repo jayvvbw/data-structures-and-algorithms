@@ -1,3 +1,6 @@
+// inefficient
+//Time complexity: n*(2^(n/2))
+//Space complexity: 2^(n/2)
 class Solution {
 public:
     void gen(int i, int end, vector<int> nums, int sum, vector<int>& sums)
