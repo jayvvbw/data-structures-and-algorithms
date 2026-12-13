@@ -1,31 +1,52 @@
 class Solution {
 public:
-    int partition(vector<int>& nums, int low, int high)
+    void merge(vector<int>& nums, int low, int mid, int high)
     {
-        int pivot = nums[high];
-        int i = low-1;
+        vector<int> temp;
+        int i=low;
+        int j = mid+1;
 
-        for(int j=low;j<high;j++)
+        while(i <= mid && j <= high)
         {
-            if(nums[j] < pivot)
+            if(nums[i]<nums[j])
             {
+                temp.push_back(nums[i]);
                 i++;
-                swap(nums[i],nums[j]);
+            }
+            else
+            {
+                temp.push_back(nums[j]);
+                j++;
             }
         }
-        swap(nums[i+1],nums[high]);
-        return i+1;
+        
+        while(i<=mid)
+        {
+            temp.push_back(nums[i]);
+            i++;
+        }
+        while(j<=high)
+        {
+            temp.push_back(nums[j]);
+            j++;
+        }
+        for(int k=low;k<=high;k++)
+        {
+            nums[k] = temp[k-low];
+        }
     }
-    void quicksort(vector<int>& nums, int low, int high)
+    void mergesort(vector<int>& nums, int low, int high)
     {
-        if(low>high) return;
+        if(low>=high) return;
+        int mid = low + (high - low)/2;
 
-        int p = partition(nums, low, high);
-        quicksort(nums, low, p-1);
-        quicksort(nums, p+1, high);
+        mergesort(nums,low,mid);
+        mergesort(nums,mid+1,high);
+
+        merge(nums,low,mid,high);
     }
     vector<int> sortArray(vector<int>& nums) {
-        quicksort(nums, 0, nums.size()-1);
+        mergesort(nums,0,nums.size()-1);
         return nums;
     }
 };
