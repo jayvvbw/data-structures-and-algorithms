@@ -16,7 +16,7 @@ public:
 
         int target = accumulate(nums.begin(),nums.end(),0);
         if(target%2 != 0) return false;
-
+        target/=2;
         int mid = a/2;
         vector<int> left, right;
         gen(0,mid,nums,0,left);
