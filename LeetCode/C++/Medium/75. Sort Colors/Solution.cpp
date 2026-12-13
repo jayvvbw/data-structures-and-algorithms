@@ -2,17 +2,17 @@ class Solution {
 public:
     void sortColors(vector<int>& nums) {
         int n = nums.size();
-        for(int i=1;i<n;i++)
+        for(int i=0;i<n;i++)
         {
-            int key = nums[i];
-            int j = i-1;
-
-            while(j>=0 && nums[j]>key)
+            int min=i;
+            for(int j=i;j<n;j++)
             {
-                nums[j+1]=nums[j];
-                j--;
+                if(nums[min]>nums[j])
+                {
+                    min = j;
+                }
             }
-            nums[j+1] = key;
+            swap(nums[i],nums[min]);
         }
     }
 };
