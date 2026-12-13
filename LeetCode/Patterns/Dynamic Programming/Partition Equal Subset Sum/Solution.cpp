@@ -1,24 +1,37 @@
 class Solution {
 public:
-    bool solve(int i, int s, vector<int>& nums)
+    void gen(int i, int end, vector<int> nums, int sum, vector<int>& sums)
     {
-        if(s==0) return true;
-        if(i==nums.size()) return false;
-        bool notpick = solve(i+1,s,nums);
-        bool pick = false;
-        if(nums[i] <= s)
+        if(i==end) 
         {
-            pick = solve(i+1,s-nums[i],nums);
+            sums.push_back(sum);
+            return;
         }
-        return pick || notpick;
+        gen(i+1,end,nums,sum,sums);
+        gen(i+1,end,nums,sum+nums[i],sums);
     }
-    bool canPartition(vector<int>& nums) {
-        int total = 0;
-        for(int x : nums)
+    bool canPartition(vector<int>& nums)
+    {
+        int a = nums.size();
+
+        int target = accumulate(nums.begin(),nums.end(),0);
+        if(target%2 != 0) return false;
+        tar
+        int mid = a/2;
+        vector<int> left, right;
+        gen(0,mid,nums,0,left);
+        gen(mid,a,nums,0,right);
+
+        sort(right.begin(),right.end());
+
+        for(int i : left)
         {
-            total += x;
+            int need = target - i;
+            if(binary_search(right.begin(),right.end(),need))
+            {
+                return true;
+            }
         }
-        if(total%2 != 0) return false;
-        return solve(0,total/2,nums);
+        return false;
     }
 };
