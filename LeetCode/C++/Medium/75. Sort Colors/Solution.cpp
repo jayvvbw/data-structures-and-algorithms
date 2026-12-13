@@ -13,7 +13,7 @@ public:
                 }
                 flag = true;
             }
-            if(!flag) return;
+            if(!flag) break;
 
         }
     }
