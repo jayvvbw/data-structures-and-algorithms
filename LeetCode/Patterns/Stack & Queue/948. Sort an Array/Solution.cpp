@@ -2,6 +2,8 @@ class Solution {
 public:
     int partition(vector<int>& nums, int low, int high)
     {
+        int a = low + rand() % (high-low+1);
+        swap(nums[a],nums[high]);
         int pivot = nums[high];
         int i = low-1;
 
