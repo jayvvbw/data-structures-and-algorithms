@@ -1,31 +1,41 @@
 class Solution {
 public:
-    int partition(vector<int>& nums, int low, int high)
+    int hoare_partition(vector<int>& nums, int low, int high)
     {
-        int pivot = nums[high];
-        int i = low-1;
+        int r = low + rand() % (high-low+1);
+        swap(nums[r],nums[low]);
+        int pivot = nums[low];
+        int i = low+1;
+        int j = high;
 
-        for(int j=low;j<high;j++)
+        while(i<=j)
         {
-            if(nums[j] < pivot)
+            while(i<=high && nums[i] <= pivot)
             {
                 i++;
+            }
+            while(j>low && nums[j] > pivot)
+            {
+                j--;
+            }
+            if(i<j)
+            {
                 swap(nums[i],nums[j]);
             }
         }
-        swap(nums[i+1],nums[high]);
-        return i+1;
+        swap(nums[low],nums[j]);
+        return j;
     }
     void quicksort(vector<int>& nums, int low, int high)
     {
         if(low>=high) return;
+        int p = hoare_partition(nums, low, high);
 
-        int p = partition(nums, low, high);
-        quicksort(nums, low, p-1);
-        quicksort(nums, p+1, high);
+        quicksort(nums,low,p-1);
+        quicksort(nums,p+1,high);
     }
     vector<int> sortArray(vector<int>& nums) {
-        quicksort(nums, 0, nums.size()-1);
+        quicksort(nums,0,nums.size()-1);
         return nums;
     }
 };
