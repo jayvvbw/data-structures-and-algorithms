@@ -8,8 +8,8 @@
 Array, Divide and Conquer, Sorting, Heap (Priority Queue), Merge Sort, Bucket Sort, Radix Sort, Counting Sort
 
 ### 🚀 Performance
-- **Runtime:** 1851 ms
-- **Memory:** 73.7 MB
+- **Runtime:** N/A
+- **Memory:** N/A
 
 ---
 
