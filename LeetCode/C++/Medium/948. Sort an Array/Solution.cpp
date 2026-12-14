@@ -18,7 +18,7 @@ public:
     }
     void quicksort(vector<int>& nums, int low, int high)
     {
-        if(low>high) return;
+        if(low>=high) return;
 
         int p = partition(nums, low, high);
         quicksort(nums, low, p-1);
