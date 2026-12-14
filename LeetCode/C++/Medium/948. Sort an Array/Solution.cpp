@@ -1,52 +1,41 @@
 class Solution {
 public:
-    void merge(vector<int>& nums, int low, int mid, int high)
+    int hoare_partition(vector<int>& nums, int low, int high)
     {
-        vector<int> temp;
-        int i=low;
-        int j = mid+1;
+        int r = low + rand() % (high-low+1);
+        swap(nums[r],nums[low]);
+        int pivot = nums[low];
+        int i = low+1;
+        int j = high;
 
-        while(i <= mid && j <= high)
+        while(i<=j)
         {
-            if(nums[i]<nums[j])
+            while(i<=high && nums[i] <= pivot)
             {
-                temp.push_back(nums[i]);
                 i++;
             }
-            else
+            while(j>low && nums[j] > pivot)
             {
-                temp.push_back(nums[j]);
-                j++;
+                j--;
+            }
+            if(i<j)
+            {
+                swap(nums[i],nums[j]);
             }
         }
-        
-        while(i<=mid)
-        {
-            temp.push_back(nums[i]);
-            i++;
-        }
-        while(j<=high)
-        {
-            temp.push_back(nums[j]);
-            j++;
-        }
-        for(int k=low;k<=high;k++)
-        {
-            nums[k] = temp[k-low];
-        }
+        swap(nums[low],nums[j]);
+        return j;
     }
-    void mergesort(vector<int>& nums, int low, int high)
+    void quicksort(vector<int>& nums, int low, int high)
     {
         if(low>=high) return;
-        int mid = low + (high - low)/2;
+        int p = hoare_partition(nums, low, high);
 
-        mergesort(nums,low,mid);
-        mergesort(nums,mid+1,high);
-
-        merge(nums,low,mid,high);
+        quicksort(nums,low,p-1);
+        quicksort(nums,p+1,high);
     }
     vector<int> sortArray(vector<int>& nums) {
-        mergesort(nums,0,nums.size()-1);
+        quicksort(nums,0,nums.size()-1);
         return nums;
     }
 };
