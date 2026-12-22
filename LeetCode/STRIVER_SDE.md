@@ -38,7 +38,7 @@ Track your progress on the Striver's SDE Sheet top interview problems.
 - [ ] Merge Two Sorted Lists
 - [ ] Remove Nth Node From End of List
 - [ ] Add Two Numbers
-- [x] [Delete Node in a Linked List](./Python/Medium/Delete Node in a Linked List/)
+- [x] [Delete Node in a Linked List](./Python/Medium/237. Delete Node in a Linked List/)
 - [ ] Intersection of Two Linked Lists
 - [ ] Linked List Cycle
 - [ ] Reverse Nodes in k-Group
