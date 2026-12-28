@@ -38,7 +38,7 @@ Track your progress on the NeetCode 150 roadmap practice problems.
 ### 📂 Stack
 - [ ] Valid Parentheses
 - [ ] Min Stack
-- [x] [Evaluate Reverse Polish Notation](./Python/Medium/Evaluate Reverse Polish Notation/)
+- [x] [Evaluate Reverse Polish Notation](./Python/Medium/150. Evaluate Reverse Polish Notation/)
 - [ ] Generate Parentheses
 - [ ] Daily Temperatures
 - [ ] Car Fleet
