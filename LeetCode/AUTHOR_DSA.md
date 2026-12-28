@@ -3,7 +3,7 @@
 Track your progress on the Curated 100hrs DSA core interview preparation list.
 
 ## Progress
-- **Completed:** 12 / 238 (5.0%)
+- **Completed:** 13 / 238 (5.5%)
 
 ---
 
@@ -293,7 +293,7 @@ Track your progress on the Curated 100hrs DSA core interview preparation list.
 ### 📂 PART  2: STACKS Topics Covered: 1. Stack
 - [x] [Evaluate Reverse Polish Notation](./Python/Medium/150. Evaluate Reverse Polish Notation/)
 - [ ] Basic Calculator
-- [ ] Basic Calculator II
+- [x] [Basic Calculator II](./Python/Medium/Basic Calculator II/)
 - [ ] Backspace String Compare
 - [ ] Baseball Game
 - [ ] Longest Valid Parentheses
