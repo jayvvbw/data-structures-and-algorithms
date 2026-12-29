@@ -3,7 +3,7 @@
 Track your progress on the Curated 100hrs DSA core interview preparation list.
 
 ## Progress
-- **Completed:** 13 / 238 (5.5%)
+- **Completed:** 14 / 238 (5.9%)
 
 ---
 
@@ -288,7 +288,7 @@ Track your progress on the Curated 100hrs DSA core interview preparation list.
 - [ ] Add Two Numbers
 - [ ] Convert Binary Number in a Linked List to Integer
 - [ ] Design HashSet
-- [ ] Design HashMap
+- [x] [Design HashMap](./Python/Easy/817. Design HashMap/)
 
 ### 📂 PART  2: STACKS Topics Covered: 1. Stack
 - [x] [Evaluate Reverse Polish Notation](./Python/Medium/150. Evaluate Reverse Polish Notation/)
